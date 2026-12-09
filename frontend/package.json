@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build",
+    "build": "node scripts/run-workload.cjs 2G build:local",
+    "prebuild:local": "node scripts/run-workload.cjs 2G --check-scope",
+    "build:local": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
